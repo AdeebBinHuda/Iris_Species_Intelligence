@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>Iris Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Iris Intelligence home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 35c-2-8-1-15 5-25 7 7 8 14 3 21-2 3-5 4-8 4Z"/><path d="M20 35c-8-2-12-7-12-14 7-1 12 3 12 14Z"/></svg>
+        </span>
+        <span>Iris<span>AI</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" type="button" data-view="predict">
+          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+          <span>Predict</span>
+        </button>
+        <button class="nav-item" type="button" data-view="history">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/><path d="M12 7v5l3 2"/></svg>
+          <span>History</span>
+        </button>
+        <button class="nav-item" type="button" data-view="batch">
+          <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg>
+          <span>Batch</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-status">
+        <span class="status-dot"></span>
+        <div><strong>Model online</strong><small>Random forest</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Model workspace</p>
+          <h1>Iris classifier</h1>
+        </div>
+        <div class="api-status"><span></span><b id="api-status-text">API connected</b></div>
+      </header>
+
+      <section id="predict-view" class="view active">
+        <div class="hero">
+          <div>
+            <p class="kicker">Species prediction</p>
+            <h2>Discover the iris species</h2>
+            <p>Enter the four flower measurements to generate a high-confidence classification.</p>
+          </div>
+          <button class="secondary-button" id="example-button" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+            Use example
+          </button>
+        </div>
+
+        <div class="workspace">
+          <form id="prediction-form" class="prediction-card">
+            <div class="card-heading">
+              <div>
+                <span class="step">01</span>
+                <h3>Flower measurements</h3>
+              </div>
+              <span class="unit">Centimeters</span>
+            </div>
+
+            <div class="fields">
+              <label>
+                <span>Sepal length <small>SL</small></span>
+                <div class="input-wrap"><input name="sepal_length" type="number" min="0" max="10" step="0.1" value="5.1" required><b>cm</b></div>
+              </label>
+              <label>
+                <span>Sepal width <small>SW</small></span>
+                <div class="input-wrap"><input name="sepal_width" type="number" min="0" max="10" step="0.1" value="3.5" required><b>cm</b></div>
+              </label>
+              <label>
+                <span>Petal length <small>PL</small></span>
+                <div class="input-wrap"><input name="petal_length" type="number" min="0" max="10" step="0.1" value="1.4" required><b>cm</b></div>
+              </label>
+              <label>
+                <span>Petal width <small>PW</small></span>
+                <div class="input-wrap"><input name="petal_width" type="number" min="0" max="10" step="0.1" value="0.2" required><b>cm</b></div>
+              </label>
+            </div>
+
+            <button class="predict-button" type="submit">
+              <span>Run prediction</span>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <section class="result-card" aria-live="polite">
+            <div class="card-heading">
+              <div><span class="step">02</span><h3>Prediction</h3></div>
+              <button class="icon-button" id="copy-button" type="button" title="Copy result" aria-label="Copy result">
+                <svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+              </button>
+            </div>
+            <div id="result-empty" class="result-empty">
+              <div class="flower-orb">
+                <svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="12" ry="28" transform="rotate(0 50 50)"/><ellipse cx="50" cy="50" rx="12" ry="28" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="12" ry="28" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="7"/></svg>
+              </div>
+              <h4>Ready to classify</h4>
+              <p>Complete the measurements and run the model.</p>
+            </div>
+            <div id="result-content" class="result-content" hidden>
+              <p class="result-label">Predicted species</p>
+              <h4 id="species-name">Setosa</h4>
+              <div class="confidence">
+                <div><span>Model confidence</span><strong id="confidence-value">98%</strong></div>
+                <div class="confidence-track"><span id="confidence-bar"></span></div>
+              </div>
+              <div class="probability-list" id="probability-list"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="history-view" class="view">
+        <div class="hero history-hero">
+          <div><p class="kicker">Recent activity</p><h2>Prediction history</h2><p>Review classifications made during this session.</p></div>
+          <button class="secondary-button" id="refresh-history" type="button">Refresh</button>
+        </div>
+        <div class="history-card">
+          <div class="history-header"><span>Species</span><span>Measurements</span><span>Confidence</span></div>
+          <div id="history-list" class="history-list"></div>
+        </div>
+      </section>
+
+      <section id="batch-view" class="view">
+        <div class="hero">
+          <div><p class="kicker">Bulk analysis</p><h2>Batch prediction</h2><p>Enter one flower per line as comma-separated measurements.</p></div>
+          <button class="secondary-button" id="load-batch-example" type="button">Load example</button>
+        </div>
+        <div class="batch-card">
+          <label for="batch-input">Sepal length, sepal width, petal length, petal width</label>
+          <textarea id="batch-input" rows="8" spellcheck="false" placeholder="5.1,3.5,1.4,0.2&#10;6.5,3.0,5.8,2.2"></textarea>
+          <button class="predict-button" id="run-batch" type="button"><span>Predict batch</span></button>
+        </div>
+        <div class="batch-results" id="batch-results"></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
